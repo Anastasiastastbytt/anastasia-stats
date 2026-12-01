@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Signed in · Anastasia Stats</title>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header><img src="icon.png" alt=""><a href="index.html">Anastasia Stats</a></header>
+<div class="card">
+<h1 id="title">Sign-in complete</h1>
+<p id="hint">Copy the full address below and paste it into the console where <code>auth.py</code> is waiting.</p>
+<div class="url" id="url"></div>
+<button id="copy" type="button">Copy address</button>
+<p class="muted" style="margin-top:14px">The code in this address is single-use and expires in a few minutes. This page does not send it anywhere.</p>
+</div>
+<script>
+  var url = location.href;
+  var params = new URLSearchParams(location.search);
+  document.getElementById("url").textContent = url;
+  if (!params.get("code")) {
+    document.getElementById("title").textContent = params.get("error") ? "Sign-in was not completed" : "Nothing to copy";
+    document.getElementById("hint").textContent = params.get("error")
+      ? "TikTok returned: " + (params.get("error_description") || params.get("error")) + ". Run auth.py again."
+      : "This page is used as the return address after signing in. Open it via auth.py.";
+    document.getElementById("copy").style.display = "none";
+  }
+  document.getElementById("copy").onclick = function () {
+    navigator.clipboard.writeText(url).then(function () {
+      document.getElementById("copy").textContent = "Copied ✓";
+    });
+  };
+</script>
+<nav><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
+</main></body>
+</html>
